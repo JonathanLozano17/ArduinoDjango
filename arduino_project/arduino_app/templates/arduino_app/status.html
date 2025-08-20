@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Arduino</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .container { border: 2px solid #ccc; padding: 20px; border-radius: 10px; display: inline-block; }
+        h1 { color: #333; }
+        p { font-size: 1.2em; }
+        .success { color: green; font-weight: bold; }
+        .warning { color: orange; }
+    </style>
+    <meta http-equiv="refresh" content="5">
+</head>
+<body>
+    <div class="container">
+        <h1>Estado del Arduino</h1>
+        {% if latest_event %}
+            <p><strong>Último estado recibido:</strong> <span class="success">{{ latest_event.status }}</span></p>
+            <p><strong>Fecha y hora:</strong> {{ latest_event.timestamp }}</p>
+        {% else %}
+            <p class="warning">No hay datos del Arduino todavía.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
